@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={The cost of an almost perfect binary flip},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STOCHASTIC THERMODYNAMICS \quad / \quad BINARY RECORDS}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Tr}{\mathbb T}
+\newcommand{\op}{\operatorname{op}}
+\renewcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\J}{\mathcal J}
+\newcommand{\La}{\Lambda}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cc}{c_*}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Epi}{\E_\pi}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\jnd}{J_{n,d}}
+\newcommand{\en}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathcal N}
+\newcommand{\sg}{\sigma}
+\newcommand{\Ent}{\Sigma}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\Ga}{\varphi}
+\newcommand{\cdf}{\Phi}
+{\Huge\bfseries\color{ink}The cost of an almost perfect\\[2pt] binary flip\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A clock observed at only two times}
+Can an autonomous system make a binary signal almost always flip after a fixed delay, at low entropy cost? The signal may switch many times during the delay. We count an error if its values at the two endpoints agree. We assume stationary, continuous-time Markov dynamics with an arbitrary finite number of hidden states and no variables odd under time reversal.
+
+Let $E(S)$ be the smallest error in the sense of infimum under an entropy budget $S$ over one delay. Our proposed result is
+\[
+                 E(S)\sim\frac{2}{\sqrt{\pi S}}\qquad(S\to\infty).
+\]
+A biased ring suffices for this leading term. Even on the ring, a small change to its mean speed lowers the error by order $S^{-3/2}$. Is a larger order of improvement possible with arbitrary hidden dynamics? Write
+\[
+ \Delta(S)=\frac{2}{\sqrt{\pi S}}-E(S).
+ \qquad\boxed{\displaystyle\text{Is }\ \Delta(S)=O(S^{-3/2})\ ?}
+\]
+\begin{center}
+\includegraphics[width=.99\linewidth]{flip.png}
+\end{center}
+The examples are upper bounds on the optimal error. The analysis below bounds the best possible improvement from above and below.
+
+\page{1 \quad The observation and the entropy budget}
+Use the delay as the time unit and set Boltzmann's constant to one. On an arbitrary finite set let $X_t$ be a stationary irreducible continuous-time Markov chain with time-independent rates $k_{ij}$, stationary probabilities $\mu_i$, and backward generator
+\[
+ (Lf)_i=\sum_{j\ne i}k_{ij}(f_j-f_i).
+\]
+Only paired directed edges with positive rates both ways are used. Omit absent edges from sums. Put $q_{ij}=\mu_i k_{ij}$. Our budget is the mean stationary entropy production over one time unit, in nats:
+\[
+ \Ent=\sum_{i<j}(q_{ij}-q_{ji})\log(q_{ij}/q_{ji}).
+\]
+This uses ordinary reversal with each state unchanged. Choose a deterministic readout $b_i\in\{0,1\}$. Define
+\[
+ \eps=\PP\{b(X_0)=b(X_1)\},\qquad
+ E(S)=\inf_{\Ent\le S}\eps .
+\]
+The infimum includes all of the above choices. Neither the number of states nor the symmetric part of the traffic is bounded. No readout balance condition is imposed. For the sign signal $2b-1$, the uncentered correlation at lag one is $2\eps-1$.
+
+\subt{Claims and precision}
+We prove the following estimates for review:
+\[
+ \frac{2}{\sqrt\pi}\le\liminf_{S\to\infty} S^{3/2}\Delta(S),
+ \qquad \Delta(S)=O(S^{-21/40}).
+\]
+In particular the first term of $E(S)$ is sharp. The powers $3/2$ and $21/40$ in these two statements bound different sides of a wide gap. A negative answer to the boxed question would require unbounded $S^{3/2}\Delta(S)$ along a sequence.
+
+The lower bound on the error uses only stationarity, a binary endpoint constraint and entropy production. The proof tolerates rapid symmetric motion and arbitrarily rare states. Explicit concentration or regularity assumptions on the hidden process would change the optimization.
+
+\page{2 \quad A ring and a small speed correction}
+Take $2m$ sites, $m\ge2$, on a circle of circumference two. Read zero on the first $m$ and one on the others. For a speed $v>0$, use clockwise and counterclockwise rates
+\[
+ k_+=\frac{mv}{1-\exp(-S/(mv))},\qquad
+ k_-=k_+\exp(-S/(mv)).
+\]
+The law is uniform, $(k_+-k_-)/m=v$, and $\Ent=(k_+-k_-)\log(k_+/k_-)=S$.
+
+The displacement in one time unit before reduction modulo two is $(N_+-N_-)/m$ with independent Poisson variables of means $k_\pm$. The conditional error averaged over the initial site for displacement $x$ is the distance from $x$ to the odd integers, since on a half-cycle the overlap drops linearly from one to zero. At fixed $S,v$ this displacement tends in distribution to a normal random variable with mean $v$ and variance $2v^2/S$ as $m\to\infty$. Indeed the log characteristic function is
+\[
+ (k_++k_-)(\cos(t/m)-1)+\ii mv\sin(t/m)
+ \longrightarrow -v^2t^2/S+\ii vt.
+\]
+The error function is continuous and bounded. With $Z$ standard normal and $s=v\sqrt{2/S}$ this proves
+\[
+ E(S)\le\E\operatorname{dist}(v+sZ,2\mathbb Z+1)\le\E|v-1+sZ|.
+\]
+Only finite chains enter the infimum. We took a separate limit for each $S$.
+
+\subt{Run a little slower}
+Choose $v=1-2/S$ for $S>2$. The identity
+$\E|Z+x|=2\Ga(x)+x(2\cdf(x)-1)$ uses the standard normal density $\Ga$ and distribution function $\cdf$. Expansion at zero gives
+\[
+ E(S)\le\frac{2v}{\sqrt{\pi S}}
+ \left(1+\frac{1}{v^2 S}+O(S^{-2})\right)
+ =\frac{2}{\sqrt{\pi S}}\left(1-\frac1S+O(S^{-2})\right).
+\]
+This proves the lower bound on $\Delta$. We do not assert optimality of the speed correction among all designs.
+
+\page{3 \quad Two costs of changing a prediction}
+Write $u(t)=\exp(tL)b$ for $0\le t\le1$. It lies in $[0,1]$ and $u_i(t)$ is the prediction of reading one, starting at state $i$. Averages $\avg f=\sum_i\mu_i f_i$ and inner products $\avg{fg}$ are stationary. We have
+\[
+ \avg{|u(1)-(1-b)|}=\eps,\qquad
+ \avg{u(1)(1-u(1))}\le\eps.
+\]
+Set $c_{ij}=(q_{ij}+q_{ji})/2$ and $J_{ij}=q_{ij}-q_{ji}$. Decompose $L=L_s+L_a$ into symmetric and antisymmetric parts in this inner product. Then
+\[
+ \en_i(f)=\frac1{2\mu_i}\sum_j c_{ij}(f_j-f_i)^2,\qquad
+ \en(f)=\avg{\en_i(f)}=-\avg{f L_s f}.
+\]
+Using $\sum_j J_{ij}=0$ gives
+\[
+ (L_a f)_i=\frac1{2\mu_i}\sum_j J_{ij}(f_j-f_i),\qquad
+ |(L_a f)_i|^2\le\sg_i\en_i(f),\quad
+ \sg_i=\frac1{2\mu_i}\sum_j\frac{J_{ij}^2}{c_{ij}}.
+\]
+In particular $\avg{\sg_i}\le\Ent$, by $(x-y)\log(x/y)\ge2(x-y)^2/(x+y)$. The same pointwise Cauchy--Schwarz bound holds if the sums in the expression for $L_a$ and in $\en_i$ are restricted to any subset of the neighbors.
+
+\subt{A small total symmetric cost}
+Stationarity and differentiation give
+\[
+ m(t)=\avg{u(t)(1-u(t))},\qquad m'(t)=2\en(u(t)).
+\]
+Thus $0\le m(t)\le\eps$ and $\int_0^1\en(u(t))\dd t\le\eps/2$. Most predictions at any time are close to zero or one on average. We next construct a concave function to track where those predictions change.
+
+\page{4 \quad A time-dependent concave function}
+Write $z=\cdf^{-1}(x)$ for $0<x<1$. For $0<s<1$, let $a=\sqrt{s/(1-s)}$ and define
+\[
+ H(s,x)=\int_0^x[1-2\cdf(a\cdf^{-1}(y))]\dd y .
+\]
+The derivative in $x$ is decreasing from one to minus one and is antisymmetric about $1/2$. Consequently
+\[
+ H(s,0)=H(s,1)=0,\qquad 0\le H(s,x)\le \min(x,1-x).
+\]
+Direct differentiation gives
+\[
+ H_s=\frac{\Ga(z)\Ga(az)}{\sqrt{s(1-s)}},\qquad
+ -H_{xx}=2a\,\frac{\Ga(az)}{\Ga(z)} .
+\]
+For example differentiate under the integral, put $y=\cdf(w)$ and integrate $w\Ga(aw)\Ga(w)$ using the derivative of the product. Set $H_s=0$ at the two endpoints.
+
+For $0<\rho<1/10$ put $s(t)=\rho+(1-2\rho)t$ and $h(t,x)=H(s(t),x)$. Write $T=h_t$, $B=-h_{xx}$ in the interior. The key property is
+\[
+ W(t,x)=\sqrt{T(t,x)B(t,x)}
+ =\sqrt{\frac{1-2\rho}{\pi(1-s)}}\exp(-a^2z^2/2),\qquad
+ \int_0^1 W(t,x)\dd x=\sqrt{\frac{1-2\rho}{\pi}} . \tag{1}
+\]
+The last integral follows by substituting $x=\cdf(z)$. Its independence of time will let us count prediction changes even if different states switch at different times.
+
+\subt{A budget identity}
+Put $R_t(x,y)=h(t,x)+h_x(t,x)(y-x)-h(t,y)\ge0$, with one-sided derivatives at zero and one. Abbreviate $u_i=u_i(t)$. Differentiation and stationarity give
+\[
+ \avg{h(1,u(1))}=\int_0^1\left[\avg{T(t,u)}+\sum_{ij}q_{ij}R_t(u_i,u_j)\right]\dd t\le\eps . \tag{2}
+\]
+Indeed the $h$ term vanishes initially, and the sum of $q_{ij}(h(t,u_j)-h(t,u_i))$ is zero. This argument uses no second derivative at an endpoint.
+\page{5 \quad Truncation and uniform bounds}
+We give quantitative bounds to make the argument uniform over the hidden chains. Absolute constants $C$ may change at each occurrence. Choose a piecewise linear $\chi$ on $[0,1]$, equal to zero outside $[\rho,1-\rho]$, one on $[2\rho,1-2\rho]$, and linear on the two connecting intervals. Put
+\[
+ w=\chi W,\quad p=\chi\sqrt T,\quad
+ K(t,x)=\int_0^x w(t,y)\dd y .
+\]
+We will use
+\begin{align}
+ \norm{w}_\infty&\le C\rho^{-1/2},&
+ \operatorname{Lip}_x w&\le C\rho^{-2},&
+ \operatorname{Lip}_x p&\le C\rho^{-3},\tag{3}\\
+ \norm{w_t}_\infty&\le C\rho^{-3/2},&
+ \sup_{\rho/2\le x\le1-\rho/2}|B_x|&\le C\rho^{-4}. \tag{4}
+\end{align}
+To verify them, $s,1-s\ge\rho$, $s(1-s)\ge\rho/2$, $a\le\rho^{-1/2}$ and $\Ga(z)\ge c\min(x,1-x)$ by the normal tail bound, or concavity of $\Ga(\cdf^{-1}(x))$. Thus $|\dd z/\dd x|\le C/\rho$ on the enlarged interval. In the derivative of $W$ in $x$, differentiating the Gaussian in $az$ costs at most $Ca/\Ga(z)$ besides the prefactor. For $\sqrt T$ use boundedness of the square root of the Gaussian and its derivative, with prefactor at most $C\rho^{-1/4}$. Include the cutoff slope $1/\rho$. For the time derivative use $|\dd\log a/\dd t|\le C/\rho$ and boundedness of $y^2\ee^{-y^2/2}$. For $B_x$, differentiating the ratio of densities and multiplying by $\dd z/\dd x$ costs at most $Ca(a/\rho^2+1/\rho^3)$.
+
+\subt{The truncation loses little total weight}
+By (1),
+\[
+ K(1,1)=1/\sqrt\pi+O(\rho),\qquad
+ \int_0^1 |K_t(t,1)|\dd t\le C\rho. \tag{5}
+\]
+Indeed on the deleted or tapered portions $|z|>1$ for sufficiently small $\rho$. There $W$ is decreasing in $s$, since its logarithmic derivative has sign $1-s-z^2$. Its initial value is bounded. The integral in (1) is constant, so integrating the loss and its total variation on these portions proves (5).
+
+\page{6 \quad Controlling small and large jumps separately}
+Fix a number $\delta\le\rho/2$. At each time call an edge small if $|u_i-u_j|\le\delta$. Write $\en_i^0$ for the part of $\en_i$ from small edges at that time. Put $B_i^0=B(t,u_i)$ on the support interval $[\rho,1-\rho]$ and zero off it. Define
+\[
+ T_i^*=\int_0^1 p(t,u_i)^2\dd t,\qquad
+ \bar T=\avg{T_i^*},\qquad
+ \bar D=\int_0^1\avg{B_i^0\en_i^0(u)}\dd t.
+\]
+Then (2) implies
+\[
+                 \bar T+\bar D\le\eps(1+C\rho^{-4}\delta). \tag{6}
+\]
+In fact $p^2\le T$. To bound the other term consider a small edge with at least one endpoint in the support interval. The whole segment between $u_i,u_j$ lies in the enlarged interval of (4). Each of the two remainders $R_t(u_i,u_j)$ and $R_t(u_j,u_i)$ is at least
+\[
+ \frac{(u_i-u_j)^2}2\left(\max(B_i^0,B_j^0)-C\rho^{-4}\delta\right)
+\]
+by integrating the second derivative. Their two weights sum to $2c_{ij}$. This bounds the corresponding term $c_{ij}(B_i^0+B_j^0)(u_i-u_j)^2/2$ in the localized energy, up to the stated error times $c_{ij}(u_i-u_j)^2$. Integrate and use Section 3. Edges wholly off the support or larger than the cutoff require only nonnegativity in (2).
+
+\subt{The large jumps will not carry the main flux}
+Let $A^0 u$ and $A^1 u$ be the small and remaining parts of the formula for $L_a u$ in Section 3. Since $|J_{ij}|\le 2c_{ij}$,
+\[
+ \int_0^1\avg{|A^1u|}\dd t
+ \le\frac2\delta\int_0^1\en(u)\dd t\le\eps/\delta . \tag{7}
+\]
+This step avoids a diffusion assumption on the original jumps.
+
+\page{7 \quad A smooth approximation to the initial sign}
+The target estimate is
+\[
+             \eps\sqrt{\Ent}\ \ge\ 2/\sqrt\pi-C\eps^{1/20}. \tag{8}
+\]
+It is enough to consider sufficiently small $\eps$ and $\eps\sqrt{\Ent}\le2$. For finite rates $\eps$ is positive by the probability of no jump. We need to test the equation against the sign $1-2b$. Its instantaneous symmetric energy may be unbounded. We first find a substitute $z_i^*$ such that
+\[
+ |z_i^*|\le1,\qquad
+ \avg{|z^*-(1-2b)|}\le C\eps^{1/4},\qquad
+ \en(z^*)\le C\eps^{-1/2}. \tag{9}
+\]
+
+For $0<q\le1$ differentiate the two-time product
+\[
+ \frac{\dd}{\dd v}\avg{u(v)u(q-v)}
+        =-2\avg{u(v)L_a u(q-v)} ,\qquad 0<v<q.
+\]
+The symmetric part cancels. Integrate from zero to $q/2$. The Cauchy--Schwarz bound of Section 3 yields
+\[
+ \left|\avg{b u(q)}-\avg{u(q/2)^2}\right|
+ \le 2\sqrt{\Ent}\int_0^{q/2}\sqrt{\en(u(q-v))}\dd v
+ \le C\sqrt{\Ent q\eps}.
+\]
+Since $b$ is binary and $\avg{u(t)}=\avg b$,
+\[
+ \avg{|b-u(q)|}=2(\avg b-\avg{b u(q)})
+ \le 2m(q/2)+C\sqrt{\Ent q\eps}.
+\]
+Take $0<q\le\eps^{3/2}$ with $\en(u(q))\le\eps^{-1/2}$, possible by the integrated bound. Then $z^*=1-2u(q)$ gives (9).
+
+\subt{Why a state-dependent normalization is needed}
+The entropy contribution $\sg_i$ could concentrate on a small set of states. The time spent by each state's prediction in the interior also varies. We next weight each trajectory by a factor depending on $T_i^*$. This allows the entropy bound to use just the stationary average of $\sg_i$.
+
+\page{8 \quad Testing the integrated change}
+For the rest of the proof set
+\[
+ \rho=\eps^{1/10},\qquad \delta=\eps^{1/2},\qquad
+ l_i=\frac{\sqrt\eps}{\sqrt{T_i^*+\rho\eps}},\qquad
+ Y_i(t)=z_i^* l_i w(t,u_i(t)).
+\]
+In particular $0<l_i\le\rho^{-1/2}$. By the chain rule,
+\[
+ I:=\int_0^1\avg{Y Lu}\dd t
+ =\left\langle z^* l\left[
+ K(1,u(1))-K(0,b)-\int_0^1 K_t(t,u(t))\dd t
+ \right]\right\rangle .
+\]
+The time derivative inside the square brackets is the partial derivative with the value argument fixed.
+
+\subt{Lower bound by crossing from one label to the other}
+Replacing $u(1)$ by $1-b$ in the endpoint term costs at most $C\rho^{-1}\eps$ by (3). At the two binary endpoints $K(t,0)=0$ and $K(t,1)=1/\sqrt\pi+O(\rho)$ uniformly by (5). Hence
+\[
+ K(1,1-b)-K(0,b)=(1-2b)/\sqrt\pi+O(\rho).
+\]
+For the integrated partial derivative, $K_t(t,0)=0$ and (4) gives
+\[
+ |K_t(t,u_i)|\le |K_t(t,1)|+C\rho^{-3/2}\min(u_i,1-u_i).
+\]
+The average minimum is at most $2m(t)\le2\eps$. Using (5) and (9), we obtain
+\[
+ I\ge\frac{\avg l}{\sqrt\pi}
+ -C\big(\rho^{1/2}+\rho^{-1/2}\eps^{1/4}+\rho^{-2}\eps\big)
+ \ge \frac1{\sqrt{\pi(\bar T/\eps+\rho)}}-C\eps^{1/20}. \tag{10}
+\]
+The last step uses Jensen's inequality on the positive convex function of $T_i^*$ defining $l_i$. No restriction is placed on how many times a trajectory goes through the interior.
+\page{9 \quad Bounding the test by entropy}
+For the small antisymmetric part, use $w(t,u_i)=p(t,u_i)\sqrt{B_i^0}$, the local estimate of Section 3 and Cauchy--Schwarz over time at each state. We get
+\[
+ \left|\int_0^1\avg{Y A^0 u}\dd t\right|
+ \le\left\langle l_i\sqrt{\sg_i T_i^*}
+   \left(\int_0^1 B_i^0\en_i^0(u)\dd t\right)^{1/2}\right\rangle
+ \le \sqrt{\Ent\eps\bar D}.
+\]
+Indeed $l_i\sqrt{T_i^*}\le\sqrt\eps$. By (7) and the uniform bound on $Y$ the other antisymmetric contribution is at most $C\rho^{-1}\eps/\delta$.
+
+\subt{The symmetric part}
+By the reverse triangle inequality for the time $L^2$ norm and (3),
+\[
+ \big|\sqrt{T_i^*}-\sqrt{T_j^*}\big|
+ \le C\rho^{-3}\left(\int_0^1|u_i(t)-u_j(t)|^2\dd t\right)^{1/2}.
+\]
+As a function of $\sqrt{T_i^*}$ the factor $l_i$ has Lipschitz constant at most $1/(\rho\sqrt\eps)$. Hence
+\[
+ \en(l)^{1/2}\le \frac{C\rho^{-4}}{\sqrt\eps}
+ \left(\int_0^1\en(u)\dd t\right)^{1/2}\le C\rho^{-4}.
+\]
+Expand the edge differences of $Y=z^*l w$ one factor at a time and apply the triangle inequality in the integrated energy norm. Using (3) and (9),
+\[
+ \left(\int_0^1\en(Y)\dd t\right)^{1/2}
+ \le C\left(\rho^{-1}\eps^{-1/4}+
+            \rho^{-9/2}+\rho^{-5/2}\sqrt\eps\right).
+\]
+Thus $|\int_0^1\avg{Y L_s u}\dd t|$ is at most this bound times $\sqrt{\eps/2}$ by the symmetric Dirichlet form. For the chosen exponents, both this and the large antisymmetric part are $O(\eps^{1/20})$. This proves
+\[
+                     I\le\sqrt{\Ent\eps\bar D}+C\eps^{1/20}. \tag{11}
+\]
+
+\page{10 \quad Combining the estimates}
+Write $\lambda=\bar T/\eps\in[0,1]$. By (6), (10) and (11),
+\[
+ \frac1{\sqrt{\pi(\lambda+\rho)}}\le
+ \eps\sqrt\Ent\,\sqrt{1-\lambda+C\rho^{-4}\delta}
+      +C\eps^{1/20}.
+\]
+Multiply by $\sqrt{\lambda+\rho}$. The geometric mean of the two factors $\lambda+\rho$ and $1-\lambda+C\rho^{-4}\delta$ is at most half their sum. Since $\rho^{-4}\delta=\eps^{1/10}$, this yields
+\[
+                 \eps\sqrt\Ent\ge 2/\sqrt\pi-C\eps^{1/20}.
+\]
+This proves (8). All constants are independent of the graph, stationary weights, rates and readout.
+
+\subt{Passing to a budget}
+For large $S$ we need consider only chains with $\eps\le2/\sqrt S$, since any larger error already exceeds the proposed leading term. The estimate above gives for $\Ent\le S$
+\[
+ \eps\sqrt S\ge\eps\sqrt\Ent\ge 2/\sqrt\pi-C S^{-1/40}.
+\]
+Taking the infimum gives $E(S)\ge2/\sqrt{\pi S}-C S^{-21/40}$. Together with Section 2 this gives both assertions of Section 1.
+
+\subt{What is missing}
+The lower bound loses precision at several points. The test uses a smooth replacement of the initial sign, an interior cutoff and separate estimates for small and large jumps. The constants in the derivative bounds diverge as the cutoff is removed. Even with the time-independent integral (1), these errors are too large to extract an $S^{-3/2}$ remainder. The ring argument gives only a construction. A different hidden process, possibly depending singularly on $S$, might improve on it.
+
+The question is deliberately about order. A different finite coefficient multiplying $S^{-3/2}$ in a better construction would still be consistent with a positive answer. To disprove it one needs a sequence of finite chains with entropy at most $S$ such that
+\[
+ S^{3/2}\left(\frac{2}{\sqrt{\pi S}}-\PP\{b(X_0)=b(X_1)\}\right)
+ \longrightarrow+\infty .
+\]
+\page{11 \quad Certificates for finite rings}
+For a finite ring of Section 2 let $F=2b-1$, and write $\theta_k=\pi k/m$, $k=0,\ldots,2m-1$. The Fourier coefficients of $F$ with the uniform probability normalization vanish for even $k$ and have squared modulus
+\[
+                   w_k=\frac1{m^2\sin^2(\theta_k/2)}
+\]
+for odd $k$, by geometric summation. They sum in squared modulus to one. The lag-one error is
+\[
+ \eps_m=\frac12+\frac12\sum_{k\ \mathrm{odd}}
+ w_k\exp\{-2(k_++k_-)\sin^2(\theta_k/2)\}
+               \cos(mv\sin\theta_k).
+\]
+This follows either by diagonalizing the translation-invariant generator or by averaging its Fourier modes over the Poisson displacement.
+
+Pair $k$ with $2m-k$ and retain the pairs with $1\le k\le K<m$. The remaining error is at most
+\[
+              \tfrac12\exp(-4v^2(K+1)^2/S).
+\]
+Indeed the traffic $k_++k_-=mv\coth(S/(2mv))$ is at least $2m^2v^2/S$. For $k\le m$ use $\sin(\theta_k/2)\ge k/m$, and bound the total omitted Fourier weight by one, including the unpaired mode $m$ if present.
+
+\subt{Finite values on the first page}
+Use $v=1-2/S$, $m=S^2$, $K=3\sqrt S$. The script \texttt{ring.py} gives the following strict intervals for the improvement scaled by $S^{3/2}$:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$S$ & Number of states & $S^{3/2}(2/\sqrt{\pi S}-\eps_m)$\\
+\midrule
+9 & 162 & $(0.96552,0.96553)$\\
+25 & 1250 & $(1.04136,1.04137)$\\
+100 & 20000 & $(1.10686,1.10687)$\\
+400 & 320000 & $(1.12306,1.12307)$\\
+1600 & 5120000 & $(1.12705,1.12706)$\\
+10000 & 200000000 & $(1.12816,1.12817)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These examples check the scale numerically. The construction in Section 2 independently sends $m$ to infinity for each budget. This table does not enter the asymptotic proof.
+
+\page{12 \quad Sources and boundaries}
+\begin{enumerate}
+\item P.\ Raux, A.\ M.\ Maier and U.\ Seifert, \href{https://arxiv.org/abs/2608.03619v2}{Lower bounds on entropy production from dynamical correlation functions}. Their stationary results include asymmetry of two observables at finite lag.
+\item H.\ Ma, W.\ Zhang and J.\ Gu, \href{https://arxiv.org/abs/2611.38858v1}{Inferring Entropy Production from Correlation Asymmetry}. This includes geometric and finite-lag bounds on correlation asymmetry. Here two samples of one binary readout in stationarity have a symmetric joint distribution, even under strong anticorrelation.
+\item W.\ Zhang, \href{https://doi.org/10.5281/zenodo.24775779}{Minimum Dissipation from Three Binary Snapshots}. This optimizes over discrete-time realizations of a prescribed three-frame law. An arbitrary discrete-time chain could nearly alternate with zero entropy production, by a symmetric two-state transition matrix with off-diagonal entries near one. The continuous-time generator requirement here is important.
+\item A.\ V.\ Dobrynin and A.\ Stroujkova, \href{https://arxiv.org/abs/2611.24898v1}{When Time-Reversible Sensor Records Require Hidden Dissipation}. This studies switching statistics of a binary sensor and includes hidden dissipation bounds.
+\item N.\ Shiraishi, \href{https://arxiv.org/abs/2609.34352v1}{Second largest eigenvalue does not bound stationary entropy production}. The distinction between a spectral mode and a bounded observation with large stationary weight is relevant here.
+\item A.\ Kolchinsky, \href{https://arxiv.org/abs/2510.14101v3}{Elementary derivation of the dissipation--coherence bound for stochastic oscillators}. A related question concerns phase-current fluctuations and oscillatory modes.
+\end{enumerate}
+
+Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1009}{PC-90064} concerns finite observations versus the full observed law. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4196}{PC-90581} and a \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4903}{solution submission} concern a spectral inequality on a single cycle. Our problem asks about a binary autocorrelation at one fixed physical lag, across networks of arbitrary size and topology. We have not located this asymptotic question or its solution in those sources.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, 50\% each, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, computation, verification, graphics and writing.
+\end{document}

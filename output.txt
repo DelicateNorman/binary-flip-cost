@@ -1,0 +1,17 @@
+S 9 sites 162 error [0.34036614383 +/- 4.54e-12] scaled improvement [0.9655266204 +/- 7.28e-11]
+S 25 sites 1250 error [0.2173449358206 +/- 9.88e-15] scaled improvement [1.04136219981 +/- 4.05e-12]
+S 100 sites 20000 error [0.1117310491024 +/- 4.38e-14] scaled improvement [1.10686760711 +/- 2.48e-12]
+S 400 sites 320000 error [0.05627857485760 +/- 4.36e-15] scaled improvement [1.12306797737 +/- 9.62e-13]
+S 1600 sites 5120000 error [0.02819186893548 +/- 2.26e-15] scaled improvement [1.12705548196 +/- 5.01e-12]
+S 10000 sites 200000000 error [0.01128266350339 +/- 4.16e-15] scaled improvement [1.128167561 +/- 1.57e-10]
+23 altered or insufficient inputs rejected
+direct displacement error 0.34036614383347817
+24 matrix comparisons
+10 derivative comparisons
+S 9 0.96552662035570267608
+S 25 1.0413621998139932193
+S 100 1.1068676071075750955
+S 400 1.1230679773705604392
+S 1600 1.1270554819605510415
+S 10000 1.1281675610638740171
+Owen T integral identities for 12 asymmetric examples within tolerance
